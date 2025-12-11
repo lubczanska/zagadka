@@ -1,24 +1,27 @@
-import './style.css'
-import typescriptLogo from './typescript.svg'
-import viteLogo from '/vite.svg'
-import { setupCounter } from './counter.ts'
+import "./style.css";
+import img from "./img.jpg";
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="${viteLogo}" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://www.typescriptlang.org/" target="_blank">
-      <img src="${typescriptLogo}" class="logo vanilla" alt="TypeScript logo" />
-    </a>
-    <h1>Vite + TypeScript</h1>
-    <div class="card">
-      <button id="counter" type="button"></button>
-    </div>
-    <p class="read-the-docs">
-      Click on the Vite and TypeScript logos to learn more
-    </p>
+document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
+  <div class="card">
+    <input id="password-input" placeholder="" />
+    <button id="submit-btn" type="button">Submit</button>
   </div>
-`
+`;
 
-setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
+const input = document.getElementById("password-input") as HTMLInputElement;
+const button = document.getElementById("submit-btn") as HTMLButtonElement;
+
+button.addEventListener("click", () => {
+  if (input.value.toLowerCase() === "najgłupszy dziwoląg") {
+    input.style.display = "none";
+    button.style.display = "none";
+    const logoImg = document.createElement("img");
+    logoImg.src = img;
+    logoImg.alt = "";
+    logoImg.className = "logo vanilla";
+    document.querySelector("#app")?.appendChild(logoImg);
+  } else {
+    input.value = "";
+    input.placeholder = "";
+  }
+});
