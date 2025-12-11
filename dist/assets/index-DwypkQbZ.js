@@ -1,0 +1,6 @@
+(function(){const n=document.createElement("link").relList;if(n&&n.supports&&n.supports("modulepreload"))return;for(const e of document.querySelectorAll('link[rel="modulepreload"]'))i(e);new MutationObserver(e=>{for(const t of e)if(t.type==="childList")for(const s of t.addedNodes)s.tagName==="LINK"&&s.rel==="modulepreload"&&i(s)}).observe(document,{childList:!0,subtree:!0});function l(e){const t={};return e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),e.crossOrigin==="use-credentials"?t.credentials="include":e.crossOrigin==="anonymous"?t.credentials="omit":t.credentials="same-origin",t}function i(e){if(e.ep)return;e.ep=!0;const t=l(e);fetch(e.href,t)}})();const u="/assets/img-Bb6YRLhL.jpg";document.querySelector("#app").innerHTML=`
+  <div class="card">
+    <input id="password-input" placeholder="" />
+    <button id="submit-btn" type="button">Submit</button>
+  </div>
+`;const r=document.getElementById("password-input"),c=document.getElementById("submit-btn");c.addEventListener("click",()=>{if(r.value==="dupa"){r.style.display="none",c.style.display="none";const o=document.createElement("img");o.src=u,o.alt="",o.className="logo vanilla",document.querySelector("#app")?.appendChild(o)}else r.value="",r.placeholder=""});
